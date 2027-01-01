@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+# upload key and working copies of the content, which hold items nobody has approved yet
+.ingest-key
+/films.json
+/trends.json
+/songs.json
+/tried.json
+/songs-tried.json

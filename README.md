@@ -4,7 +4,16 @@ A fast Tamil cinema arcade: meme micro-games, a cut-out tower and film quizzes. 
 
 Play before the marquee bulbs go out, build a whistle streak, and at the interval choose to bank your collection or risk it on the next show.
 
-The site is served by GitHub Pages from the root of `main`. It is the compiled output of a React and TypeScript app, and works offline after the first visit: changes made here by hand are overwritten by the next deploy.
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| `app/` | the game and its admin page: React, TypeScript, Vite, Vitest |
+| `pipeline/` | the weekly pull from Wikipedia, and the build script |
+| `db/` | the database tables, functions and their tests |
+| `index.html`, `assets/`, `admin/`, `stats/`, `sw.js` | the built site, which GitHub Pages serves. Do not edit these by hand |
+
+To change the game, edit `app/`, run `node pipeline/build-public.mjs`, then commit and push. See [app/README.md](app/README.md) for setup and [DESIGN.md](DESIGN.md) for the design language.
 
 Films, memes and songs are not in this repository. The game loads them from a database, so new ones appear without a deploy.
 
