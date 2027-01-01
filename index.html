@@ -88,6 +88,28 @@ ul{list-style:none;margin:0;padding:0}
 .hot{display:flex;flex-wrap:wrap;gap:6px}.hot span{background:var(--wall2);border-radius:3px;padding:4px 9px;font-size:.9rem;font-weight:600}
 #ask .tag{display:block;font-size:.85rem;color:var(--chalk);font-weight:600}
 .opt{padding:6px 10px;border-radius:3px;background:#f2f4fd}.opt.a{background:#cdeed8;font-weight:700}
+/* arcade */
+.leave{padding:9px 13px;font-size:.95rem;flex:none}
+#arcade .hud strong{font-size:1.6rem;font-weight:800;font-stretch:112%;line-height:1}
+#alives{display:flex;gap:5px}#alives[hidden]{display:none}#alives i{width:20px;height:20px;border-radius:50%;border:5px solid var(--paint)}#alives i.gone{border-color:#ffffff30}
+#acmd{font-size:1.45rem;font-weight:800;font-stretch:112%;line-height:1.12;min-height:2.3em;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}
+#arcade .bar b{transition:none}
+#stage{position:relative;width:100%;height:min(62vh,540px);background:var(--wall2);border:4px solid var(--paint);border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.rush{background:#8fd3e8}#stage.drop{background:var(--wall2)}#stage.tower{display:grid;place-items:center;background:#142a78}#stage canvas{height:100%;max-width:100%;object-fit:contain;cursor:pointer}
+#stage svg{display:block;width:100%;height:auto;pointer-events:none}#stage button{touch-action:none}
+.obj{background:none;padding:0}.obj.ok{background:#0c8a4b;border-radius:12px}.ring{animation:shake .25s infinite}
+.ready{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:2rem;font-weight:800;color:var(--tink);animation:pop .3s}
+.tally{text-align:center;font-size:2rem;font-weight:800;color:var(--tink)}.slab{height:26%;font-size:1.25rem;font-weight:800;padding:6px}.slab.now{background:var(--paint);outline:5px solid #c4162b}
+.dot{width:38px;height:38px;border-radius:50%;padding:0;background:#fff;border:6px solid #ffc81a;transform:translate(-25%,0)}
+.pocket{padding:14px 4px;font-size:.95rem;background:#a67c52;color:#fff;border-radius:0 0 12px 12px}.pocket.out{background:#fff;color:var(--tink)}
+.line{z-index:2;display:flex;flex-wrap:wrap;gap:5px;padding:9px;background:var(--wall);justify-content:center}.line small{width:100%;text-align:center;font-weight:700;font-size:.95rem;color:var(--tc)}
+.line span{min-width:42px;text-align:center;padding:4px 9px;border:2px dashed #ffffff66;border-radius:4px;font-weight:700}.line span.in{background:var(--tc);color:var(--tink);border-style:solid;border-color:var(--tc)}
+.word{min-height:54px;padding:8px 4px;font-size:1.05rem;border-radius:4px;overflow-wrap:anywhere}.word.bad{background:var(--bad)!important;color:#fff}
+.by{text-align:center;padding:0 20px;font-size:1rem}.by b{display:block;font-size:1.6rem;line-height:1.15;color:var(--paint);margin-top:6px}
+#vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#vgrid li{background:var(--wall2);color:var(--dim);border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:3px;min-height:92px}#vgrid li.got{color:var(--tink)}#vgrid small,#vgrid span{font-size:.88rem}#vgrid b{font-size:1.08rem;line-height:1.15;overflow-wrap:anywhere}
+dialog{border:5px solid var(--paint);border-radius:8px;background:var(--wall2);color:#fff;max-width:340px;padding:22px}dialog::backdrop{background:var(--wall)}dialog h2{margin-bottom:12px}dialog .row{margin-top:18px}
+.poster .new{position:absolute;top:8px;right:8px;background:var(--paint);color:var(--tink);font-weight:800;font-size:.85rem;padding:2px 8px;border-radius:3px;text-shadow:none}.poster{position:relative}
+
 /* censor board */
 .cert{background:#fff;color:#1b1b2b;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .cert h3{margin:0;font-size:1.5rem;line-height:1.1;font-weight:800}.cert a{color:#1d3a9e}
@@ -110,21 +132,28 @@ ul{list-style:none;margin:0;padding:0}
  <div id="posters" class="posters"></div>
  <div id="hotrow"><strong>Trending this week</strong><p id="hot" class="hot"></p></div>
  <div class="stats"><div><b class="num" id="sbest"></b><span>Best collection</span></div><div><b class="num" id="sdays"></b><span>Days in a row</span></div><div><b class="num" id="swall"></b><span>Films on wall</span></div></div>
- <div class="row"><button class="quiet" id="bwall">Film wall</button><button class="quiet" id="bsound"></button></div>
+ <div class="row"><button class="quiet" id="bvault">Meme vault</button><button class="quiet" id="bwall">Film wall</button><button class="quiet" id="bsound"></button></div>
  <p class="dim" id="note"></p>
 </section>
 <section class="screen" id="play">
  <div id="bulbs" role="timer" aria-label="Time left"></div>
- <div class="hud"><span id="money" class="num"></span><span class="dim" id="showno"></span><span id="lives"></span></div>
+ <div class="hud"><button class="quiet leave" data-leave>Leave</button><span id="money" class="num"></span><span class="dim" id="showno"></span><span id="lives"></span></div>
  <div id="whistle"><span>Whistles</span><div id="meter"><b></b></div><span id="mult" class="paint"></span></div>
  <p id="pay" class="num"></p>
  <div id="board"><div id="ask"></div><div id="clues" aria-live="polite"></div></div>
  <div id="opts"></div>
 </section>
+<section class="screen" id="arcade">
+ <div class="hud"><button class="quiet leave" data-leave>Leave</button><strong id="amoney" class="num"></strong><span class="dim num" id="ainfo"></span><span id="alives" role="img"></span></div>
+ <div class="bar"><b id="atime"></b></div>
+ <p id="acmd" aria-live="polite"></p>
+ <div id="stage"></div>
+</section>
+<section class="screen" id="vault"><div class="hud"><h2>Meme vault</h2><button class="quiet" data-home>Back</button></div><p><strong id="vcount"></strong> dialogues caught. Complete one in Dialogue Drop to keep it here. The ultra niche ones are the real flex.</p><ul id="vgrid"></ul></section>
 <section class="screen" id="interval">
  <h1 lang="ta" style="font-size:clamp(2rem,11.5vw,3.6rem);font-stretch:88%;line-height:1.25">இடைவேளை</h1><h2>Interval</h2>
  <p>Your collection so far</p><p class="paint num" id="ipot" style="font-size:3rem"></p>
- <button class="big" id="bnext"></button>
+ <button class="quiet leave" data-leave style="align-self:flex-start;order:-1">Leave</button><button class="big" id="bnext"></button>
  <button id="bbank">Take it home</button>
  <p class="dim" id="irisk"></p>
 </section>
@@ -139,6 +168,7 @@ ul{list-style:none;margin:0;padding:0}
  <p class="dim">Film facts and plot lines are adapted from Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </section>
 <section class="screen" id="wall"><div class="hud"><h2>Film wall</h2><button class="quiet" data-home>Back</button></div><p>Name a film correctly and its ticket goes up here.</p><ul id="wallgrid"></ul></section>
+<dialog id="quit"><h2>Leave the show?</h2><p id="quitnote"></p><div class="row"><button id="bstay" autofocus>Keep playing</button><button class="quiet" id="bleave">Leave</button></div></dialog>
 
 </div>
 <script>
@@ -148,7 +178,7 @@ const today=(()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),
 const cash=l=>l>=100?`₹${(l/100).toFixed(2)} crore`:`₹${Math.round(l)} lakh`;
 const iso=new Date().toLocaleDateString('en-CA');
 const nm=f=>/\(\d{4}\)$/.test(f.t)?f.t:`${f.t} (${f.y})`;
-const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(id==='home')$('shout').classList.remove('go');try{if(id!=='home'&&!history.state?.in)history.pushState({in:1},'')}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let admin=false,TR=[],ALL=[],byId={},decisions={},db=null,dbReady=false;
 
@@ -166,7 +196,7 @@ const sfx={
  win(){const t=ac?.currentTime??0;[0,4,7,12,16,19].forEach((s,i)=>{tone(392*2**(s/12),t+i*.09,.35,'square',.07);thud(t+i*.09,.3)});[.6,.75,.9].forEach(x=>{slap(t+x,.2);thud(t+x)})}};
 // a 6/8 street-drum pattern that speeds up with the streak and as bulbs run out
 const PAT=['T','','s','T','s','s'];let step=0;
-function beat(){clearTimeout(beatT);if(!run||!run.live)return;const t=ac?.currentTime??0,p=PAT[step++%6];if(p==='T')thud(t,.22);else if(p)slap(t,.05,2600);
+function beat(){clearTimeout(beatT);if(!run||!run.live||run.paused)return;const t=ac?.currentTime??0,p=PAT[step++%6];if(p==='T')thud(t,.22);else if(p)slap(t,.05,2600);
  beatT=setTimeout(beat,(150-run.mult*9)*(run.left<.3?.72:1))}
 
 /* ---------- torn paper, thrown the way a front-row crowd does ---------- */
@@ -183,7 +213,7 @@ const SAY={hit:['Semma!','Vera level!','Kola mass!','Gethu!','Sirappu!','Tharama
 const say=a=>a[Math.floor(Math.random()*a.length)];
 function cheer(f){const m=FAN.filter(x=>x[0](f));return m.length&&Math.random()<.75?say(say(m)[1]):say(SAY.hit)}
 function shout(t){const s=$('shout');s.textContent=t;s.style.fontSize=t.length>9?`min(${Math.max(7,130/t.length)}vw,4rem)`:'';s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
-function shake(){const a=$('play');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function shake(){const a=document.querySelector('.screen.on');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
 
 /* ---------- an original hoarding cutout, painted in flat planes ---------- */
 $('hero').innerHTML=`<svg viewBox="0 0 150 190" aria-hidden="true"><path d="M8 190 20 138q6-18 30-22l25 12 25-12q24 4 30 22l12 52z" fill="#c4162b"/><path d="M50 116l25 30 25-30-8-10H58z" fill="#ffc81a"/><path d="M55 88h40v24q-20 22-40 0z" fill="#b5642e"/><path d="M38 44q0-30 37-30t37 30v26q-4 34-37 38-33-4-37-38z" fill="#d98343"/><path d="M75 14q37 0 37 30v26q-4 34-37 38z" fill="#b5642e"/><path d="M32 56Q22 4 66 6q46-10 54 20 2 16-6 30-2-18-14-24-34 8-56-2-10 8-12 26z" fill="#1a1030"/><path d="M50 12q20-8 46 2-24-2-46-2z" fill="#5a48b0"/><path d="M38 50h32l4 5h3l4-5h31l-3 16q-14 8-26 0l-5-8h-5l-5 8q-14 8-26 0z" fill="#130b22"/><path d="M44 53h12l-8 12z" fill="#bfe0ff"/><path d="M87 53h12l-8 12z" fill="#bfe0ff"/><path d="M50 84q14-10 25-3 11-7 25 3-12 6-25 1-13 5-25-1z" fill="#1a1030"/><path d="M63 93q12 6 25-2-10 10-25 2z" fill="#fff"/><path d="M22 138q30-8 50 24l-10 28H44q-2-30-22-52z" fill="#ffc81a"/><path d="M28 142q22-2 36 24" stroke="#c4162b" stroke-width="4" fill="none"/></svg>`;
@@ -209,9 +239,13 @@ const MAKERS={
   return{f,ask:'Which of these released first?',lines:[],opts:mix(pick,r).map(x=>({t:x.t,id:x.id,after:String(x.y)})),time:9,base:11}}};
 const ORDER=['crew','odd','link','first','trend','link','odd','plot'];// eight questions a show, the plot question is the climax
 // every game on the wall. kinds: question types it uses, in order
-const MODES={daily:{n:"Today's show",kinds:ORDER},
+const MODES={
+ rush:{n:'Meme Rush',d:'Tiny memes, 4 seconds each. Faster and faster.',c:'#d1122b',go:1},
+ drop:{n:'Dialogue Drop',d:'Catch falling words. Niche memes pay 10 times more.',c:'#7a1fa2',go:1},
+ tower:{n:'Cut-out Tower',d:'Stack your hero to the sky. One thumb.',c:'#0a5fb4',go:1},
+ daily:{n:"Today's show",kinds:ORDER},
  blast:{n:'60-second blast',d:'One minute. As many hits as you can.',c:'#c2410c',kinds:['first','crew','odd','trend','link']},
- meme:{n:'Meme show',d:'This week’s edits, chants and songs.',c:'#c0267a',kinds:['trend']},
+ meme:{n:'Meme show',d:'Right meme, right moment.',c:'#c0267a',kinds:['trend']},
  plot:{n:'Kadhai sollu',d:'Read the story. Name the film.',c:'#5b2a9d',kinds:['plot']},
  crew:{n:'Title card',d:'Year, music, director, star. Which film?',c:'#0a6b52',kinds:['crew']},
  link:{n:'Common factor',d:'Two films, one person in both.',c:'#0b6d86',kinds:['link']},
@@ -221,6 +255,9 @@ const MODES={daily:{n:"Today's show",kinds:ORDER},
 const Y='#ffc81a',K='#1a1030',T='#ffc2d6',G='#b9ecc3',B='#bfe0ff';
 const head=(x,y,c,o='')=>`<path d="M${x-15} ${y+38}q0-20 15-20t15 20z" fill="${c}"/><circle cx="${x}" cy="${y+6}" r="11" fill="#d98343"/><path d="M${x-12} ${y+3}q2-13 13-12 11 0 11 11-12-5-24 1z" fill="${K}"/>${o}`;
 const ART={
+ rush:`<ellipse cx="75" cy="86" rx="48" ry="10" fill="#fff"/><ellipse cx="75" cy="72" rx="30" ry="18" fill="#c9791f"/><ellipse cx="75" cy="69" rx="9" ry="5" fill="#6b3a10"/><path d="M84 26q16-22 40-8l16 6-16 5q-6 16-28 14-16-2-12-17z" fill="${K}"/><circle cx="120" cy="22" r="2.5" fill="#fff"/><path d="M14 30h34M8 46h28M18 62h18" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>`,
+ drop:`<g font-weight="800" font-size="17" text-anchor="middle" fill="${K}"><rect x="8" y="10" width="54" height="26" rx="3" fill="${T}" transform="rotate(-8 35 23)"/><text x="35" y="29" transform="rotate(-8 35 23)">Vada</text><rect x="84" y="26" width="58" height="26" rx="3" fill="${G}" transform="rotate(7 113 39)"/><text x="113" y="45" transform="rotate(7 113 39)">Poche!</text></g><path d="M48 74h54l-8 26H56z" fill="${Y}"/><path d="M36 44v20M75 20v38M113 62v8" stroke="#fff" stroke-width="4" stroke-dasharray="5 6"/>`,
+ tower:`<path d="M44 84h62v18H44z" fill="${Y}"/><path d="M48 66h56v17H48z" fill="#c4162b"/><path d="M50 48h50v17H50z" fill="#fff"/><circle cx="75" cy="30" r="17" fill="#d98343"/><path d="M57 27q2-19 19-18 17-1 17 17-16-8-36 1z" fill="${K}"/><path d="M59 28h32l-3 9H78l-3-4-3 4H62z" fill="${K}"/><path d="M112 54h34v15h-34z" fill="${G}"/><path d="M8 14l6 20M24 8l3 16M132 10l-6 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
  blast:`<g stroke="#fff3c4" stroke-width="5" stroke-linecap="round"><path d="M118 22l10-10M126 34h14M122 46l11 8M106 16l-1-13"/></g><path d="M78 46q12-22 32-16" stroke="#fff" stroke-width="4" fill="none"/><circle cx="110" cy="30" r="7" fill="${Y}"/><rect x="48" y="44" width="40" height="56" rx="5" fill="#d1122b"/><path d="M48 58h40v9H48zM48 80h40v9H48z" fill="${Y}"/><rect x="44" y="40" width="48" height="9" rx="3" fill="${K}"/>`,
  meme:`<rect x="48" y="8" width="54" height="92" rx="9" fill="${K}"/><rect x="53" y="17" width="44" height="72" fill="${T}"/>${head(75,36,'#c4162b',`<path d="M62 40h26l-2 8h-9l-2-4-2 4h-9z" fill="${K}"/>`)}<path d="M112 62q14-15 22 0 2 12-22 26-24-14-22-26 8-15 22 0z" fill="#ff2d55" transform="translate(6 -8) scale(.95)"/><path d="M14 40l22 10v-20zM20 66l16-3" fill="${Y}" stroke="${Y}" stroke-width="4"/>`,
  plot:`<path d="M20 30q28-10 55 5 27-15 55-5v60q-28-9-55 6-27-15-55-6z" fill="#fff"/><path d="M75 35v61" stroke="${K}" stroke-width="3"/><g stroke="#8d7cc0" stroke-width="5"><path d="M31 46h32M31 58h32M31 70h20"/></g><text x="102" y="78" font-size="46" font-weight="800" text-anchor="middle" fill="#c4162b">?</text>`,
@@ -229,8 +266,10 @@ const ART={
  odd:`${head(30,44,B)}${head(61,44,B)}${head(92,44,B)}<path d="M107 12h34v86h-34z" fill="${Y}"/>${head(124,38,'#c4162b',`<path d="M111 41h26l-2 7h-8l-3-3-3 3h-8z" fill="${K}"/>`)}`,
  first:`<g font-weight="800" font-size="22" text-anchor="middle" fill="${K}"><rect x="12" y="52" width="58" height="42" rx="3" fill="${G}"/><text x="41" y="81">1987</text><rect x="46" y="28" width="58" height="42" rx="3" fill="${T}"/><text x="75" y="57">1995</text><rect x="82" y="8" width="58" height="42" rx="3" fill="${Y}"/><text x="111" y="37">2022</text></g>`,
  mix:`<circle cx="75" cy="52" r="27" fill="${Y}"/><g stroke="${Y}" stroke-width="7" stroke-linecap="round"><path d="M75 8v6M75 90v6M31 52h-7M126 52h-7M43 20l5 5M107 84l-5-5M43 84l5-5M107 20l-5 5"/></g><path d="M58 47h34l-3 12H78l-3-5-3 5H61z" fill="${K}"/>`};
+// a game with nothing to play yet is not shown
+const playable=()=>Object.keys(ART).filter(k=>k==='meme'?trends().length>=8:k==='drop'?trends().filter(c=>c.say).length>=6:true);
 function posters(box,ids){box.replaceChildren(...ids.map(id=>{const m=MODES[id],b=el('button','poster'),d=el('div'),best=store.get('best:'+id,0);b.style.setProperty('--c',m.c);b.innerHTML=`<svg viewBox="0 0 150 106" aria-hidden="true">${ART[id]}</svg>`;
- d.append(el('strong','',m.n),el('span','',m.d),el('em','num',best?`Your best: ${cash(best)}`:'Not played yet'));b.append(d);b.onclick=()=>start(id);return b}))}
+ d.append(el('strong','',m.n),el('span','',m.d),el('em','num',best?`Your best: ${cash(best)}`:'Not played yet'));b.append(d);if(m.go)b.append(el('i','new','New'));b.onclick=()=>start(id);return b}))}
 function make(pool,r,i,used,mode){const ks=MODES[mode].kinds,wide=Math.min(pool.length,Math.max(40,30+i*6)),top=pool.slice(0,wide);
  for(let k=0;k<30;k++){const kind=k<5?ks[i%ks.length]:k<15?(ks[0]==='trend'?ORDER[i%8]:ks[i%ks.length]):k<26?(ks.length===1&&ks[0]!=='trend'?ks[0]:'crew'):'crew',q=MAKERS[kind](top,r,used);if(q&&(k>25||!used.has(q.f.id))){used.add(q.f.id);q.kind=kind;q.ans??=q.f.id;return q}}}
 
@@ -242,7 +281,7 @@ const approved=()=>ALL.filter(f=>decisions[f.id]?.s==='y').map(f=>({...f,clues:d
 const live=()=>TR.filter(c=>(!c.until||c.until>=iso)&&decisions[c.id]?.s!=='n');
 function trends(){const any=Object.entries(decisions).some(([id,d])=>id.startsWith('T-')&&d.s==='y');return live().filter(c=>any?decisions[c.id]?.s==='y':!c.flags.length)}
 function pool(){const a=approved();return a.length>=30?a:ALL.filter(f=>decisions[f.id]?.s!=='n'&&!f.flags.length)}
-function start(mode){wake();const daily=mode==='daily';const p=pool();if(p.length<12){$('note').textContent='The next show is not ready yet. Try again soon.';return}
+function start(mode){if(MODES[mode].go)return window.ARCADE?.[mode]();wake();const daily=mode==='daily';const p=pool();if(p.length<12){$('note').textContent='The next show is not ready yet. Try again soon.';return}
  run={daily,mode,blast:mode==='blast',r:rng(daily?today*7919+13:Date.now()),pool:p,i:0,pot:0,lives:3,streak:0,mult:1,show:1,used:new Set(),log:[],times:[],marks:[],live:false,left:1};if(run.blast)run.end=performance.now()+60000;$('lives').classList.toggle('off',run.blast);step=0;show('play');ask()}
 function hud(){const R=run;document.body.dataset.heat=R.mult;$('money').textContent=cash(R.pot);$('showno').textContent=R.blast?`${R.log.filter(x=>x.ok).length} hits`:`Show ${R.show}, ${R.i%8+1} of 8`;
  $('lives').replaceChildren(...[0,1,2].map(i=>el('i',i<R.lives?'':'gone')));$('lives').setAttribute('aria-label',R.lives+' reels left');$('lives').setAttribute('role','img');
@@ -257,8 +296,8 @@ function ask(){const R=run,q=R.q=make(R.pool,R.r,R.i,R.used,R.mode);if(!q)return
 // Speed pays: ×3 for an answer within 2 seconds of the clock starting, sliding to ×1 at 10 seconds
 const speed=sec=>Math.round(Math.max(1,Math.min(3,3-(sec-2)*.25))*100)/100;
 const pay=(R,sec)=>Math.round(R.q.base*speed(sec)*R.mult*R.show);
-let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(run?.live&&hiddenAt){const gone=performance.now()-hiddenAt;run.t+=gone;run.end+=gone}});
-function frame(now){const R=run;if(!R?.live)return;const q=R.q,sec=Math.max(0,(now-R.t)/1000),left=R.left=Math.max(0,R.blast?(R.end-now)/60000:1-sec*1000/q.ms),lit=Math.ceil(left*N);
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(run?.live&&hiddenAt){if(run.paused){hiddenAt=0;return}const gone=performance.now()-hiddenAt;run.t+=gone;run.end+=gone}});
+function frame(now){const R=run;if(!R?.live||R.paused)return;const q=R.q,sec=Math.max(0,(now-R.t)/1000),left=R.left=Math.max(0,R.blast?(R.end-now)/60000:1-sec*1000/q.ms),lit=Math.ceil(left*N);
  [...$('bulbs').children].forEach((b,i)=>b.classList.toggle('lit',i<lit));$('bulbs').classList.toggle('low',left<.3);$('bulbs').classList.toggle('read',sec===0);
  $('pay').textContent=(sec===0?'Read it. Answer now for ':'Answer now for ')+cash(pay(R,sec));
  if(left<.3&&lit!==R.ticked){R.ticked=lit;sfx.tick()}
@@ -274,7 +313,7 @@ function answer(i){const R=run;if(!R?.live)return;R.live=false;clearTimeout(beat
   hud();roll($('money'),from,R.pot);wait=R.mult>was?1000:800}
  else{$('pay').textContent=i<0?'Out of time':'No collection';R.streak=0;R.mult=1;if(R.blast)R.end-=3000;else R.lives--;sfx.miss();shake();navigator.vibrate?.(80);hud();shout(say(i<0?SAY.late:SAY.flop));wait=R.blast?800:1500}
  R.marks.push(ok?'🟩':'🟥');R.i++;if(R.blast){wait=Math.min(wait,800);if(ok&&wait>450)wait=450;R.end+=wait}
- setTimeout(()=>{if(run!==R)return;if(R.lives<=0)finish(false);else if(R.i%8===0&&!R.blast)interval();else ask()},wait)}
+ const go=()=>{if(run!==R)return;if(R.paused){R.resume=go;return}if(R.lives<=0)finish(false);else if(R.i%8===0&&!R.blast)interval();else ask()};setTimeout(go,wait)}
 function roll(n,a,b){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450);n.textContent=cash(a+(b-a)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(t0)}
 function interval(){const R=run;sfx.win();paper(140,innerWidth/2,innerHeight,1.7);show('interval');roll($('ipot'),0,R.pot);
  $('bnext').textContent=`Go for show ${R.show+1}: every hit pays ×${R.show+1}`;$('bbank').textContent=`Take ${cash(R.pot)} home`;
@@ -285,26 +324,34 @@ function rankUI(a,b,c){const t=store.get('total',0),k=RANKS.findLastIndex(r=>t>=
 function finish(won){const R=run;R.live=false;const keep=won?R.pot:Math.round(R.pot/4),best=store.get('best',0),before=RANKS.findLastIndex(r=>store.get('total',0)>=r[0]);
  store.set('total',store.get('total',0)+keep);if(keep>store.get('best:'+R.mode,0))store.set('best:'+R.mode,keep);if(keep>best)store.set('best',keep);
  const d=store.get('days',{n:0,last:0});if(d.last!==today)store.set('days',{n:d.last===today-1?d.n+1:1,last:today});if(R.daily&&!store.get('daily:'+today))store.set('daily:'+today,keep);
- document.body.dataset.heat=won?3:1;show('end');$('etitle').textContent=R.blast?`${R.log.filter(x=>x.ok).length} hits!`:won?'Housefull!':'Show over';roll($('escore'),0,keep);
- $('esay').textContent=say(won?SAY.win:SAY.lose);$('etime').textContent=R.times.length?`Fastest hit ${Math.min(...R.times).toFixed(1)} s, average ${(R.times.reduce((a,b)=>a+b,0)/R.times.length).toFixed(1)} s.`:'';const again=R.daily?'mix':R.mode;$('bagain').textContent=again==='mix'?'Play a matinee':'Play again';$('bagain').onclick=()=>start(again);posters($('more'),mix(Object.keys(ART).filter(k=>k!==again),Math.random).slice(0,2));const k=rankUI('erank','ernext','erbar');
+ document.body.dataset.heat=won?3:1;show('end');$('etitle').textContent=R.blast?`${R.log.filter(x=>x.ok).length} hits!`:R.title?R.title:won?'Housefull!':'Show over';roll($('escore'),0,keep);
+ $('esay').textContent=say(won?SAY.win:SAY.lose);$('etime').textContent=R.times.length?`Fastest hit ${Math.min(...R.times).toFixed(1)} s, average ${(R.times.reduce((a,b)=>a+b,0)/R.times.length).toFixed(1)} s.`:R.note??'';const again=R.daily?'mix':R.mode;$('bagain').textContent=again==='mix'?'Play a matinee':'Play again';$('bagain').onclick=()=>start(again);posters($('more'),mix(playable().filter(k=>k!==again),Math.random).slice(0,2));const k=rankUI('erank','ernext','erbar');
  $('enear').textContent=k>before?`Promoted. You are now: ${RANKS[k][1]}.`:keep>best?'That is your best collection yet.':!won&&R.pot>best?`You had ${cash(R.pot)} on the table. Banking it would have been your best.`:`${cash(best-keep+1)} more would beat your best.`;
  if(won||keep>best||k>before){sfx.win();paper(200,innerWidth/2,innerHeight,1.9)}
  const seen=new Set();$('ereel').replaceChildren(...R.log.filter(x=>!seen.has(x.f.id)&&seen.add(x.f.id)).map(({f,ok})=>{const li=el('li'),a=el(f.trend&&!f.src?'span':'a','',f.trend?f.t:nm(f));a.href=f.trend?f.src:'https://en.wikipedia.org/wiki/'+encodeURIComponent(f.page.replace(/ /g,'_'));li.append(a,el('span','',ok?'Hit':'Missed'));return li}));
- $('bshare').textContent='Copy result';$('bshare').onclick=async()=>{try{await navigator.clipboard.writeText(`First Day First Show, ${MODES[R.mode].n}\n${R.marks.join('')}\n${won?'Housefull':'Show over'}: ${cash(keep)}`);$('bshare').textContent='Copied'}catch{$('bshare').textContent='Copying is blocked here'}};run=null}
+ $('bshare').textContent='Copy result';$('bshare').onclick=async()=>{try{await navigator.clipboard.writeText(`First Day First Show, ${MODES[R.mode].n}\n${R.marks.join('')}\n${R.title??(won?'Housefull':'Show over')}: ${cash(keep)}`);$('bshare').textContent='Copied'}catch{$('bshare').textContent='Copying is blocked here'}};run=null}
 $('bdaily').onclick=()=>start(store.get('daily:'+today)==null?'daily':'mix');
 function home(){document.body.dataset.heat=1;show('home');const played=store.get('daily:'+today),d=store.get('days',{n:0,last:0}),a=approved().length;
  const h=Math.ceil((new Date().setHours(24,0,0,0)-Date.now())/36e5);
  $('dkick').textContent=played==null?'Same questions for everyone, today only':`You made ${cash(played)} today`;$('dtitle').textContent=played==null?"Play today's show":'Play a matinee';$('dsub').textContent=played==null?(d.last===today-1&&d.n?`Keep your ${d.n}-day run going.`:'Start a daily run.'):`Next daily show in ${h} hour${h===1?'':'s'}.`;
- const ids=Object.keys(ART).filter(k=>k!=='meme'||TR.length);posters($('posters'),ids);$('count').textContent=`${ids.length} games`;$('hotrow').hidden=!TR.length;$('hot').replaceChildren(...[...new Set(trends().filter(c=>c.until).sort((a,b)=>a.until<b.until?-1:1).map(c=>c.tag))].slice(0,5).map(t=>el('span','',t)));
+ const ids=playable();posters($('posters'),ids);$('count').textContent=`${ids.length} games`;$('bvault').hidden=!ids.includes('drop');$('hotrow').hidden=!trends().some(c=>c.until);$('hot').replaceChildren(...[...new Set(trends().filter(c=>c.until).sort((a,b)=>a.until<b.until?-1:1).map(c=>c.tag))].slice(0,5).map(t=>el('span','',t)));
  $('sbest').textContent=cash(store.get('best',0));$('sdays').textContent=d.last>=today-1?d.n:0;$('swall').textContent=`${store.get('wall',[]).length} / ${pool().length}`;rankUI('rank','rnext','rbar');$('bsound').textContent=sound?'Sound on':'Sound off';
  
  $('note').textContent=!ALL.length?'Loading films…':''}
+/* ---------- leaving: the clock stops, the question is covered, and what you earned is kept by the usual rule ---------- */
+function askLeave(){const R=run;if(!R||R.paused)return;R.paused=performance.now();clearTimeout(beatT);
+ $('quitnote').textContent=R.pot?`You take home ${cash(R.arcade||$('interval').classList.contains('on')?R.pot:Math.round(R.pot/4))}.${R.arcade||$('interval').classList.contains('on')?'':' Leaving mid-show keeps a quarter, like losing your reels.'}`:'You have not collected anything yet.';$('quit').showModal()}
+function stay(){const R=run;if($('quit').open)$('quit').close();if(!R?.paused)return;const gone=performance.now()-R.paused;R.paused=0;if(R.t)R.t+=gone;if(R.end)R.end+=gone;if(R.resume){const f=R.resume;R.resume=null;f()}else if(R.live){beat();requestAnimationFrame(frame)}}
+function leave(){const R=run;$('quit').close();if(!R)return home();R.paused=0;if(R.pot||R.log.length||R.daily)finish(R.arcade||$('interval').classList.contains('on'));run=null;home()}
+$('bstay').onclick=stay;$('bleave').onclick=leave;$('quit').oncancel=e=>{e.preventDefault();stay()};document.querySelectorAll('[data-leave]').forEach(b=>b.onclick=askLeave);
+// the phone's or browser's own back button: first asks, then goes home
+addEventListener('popstate',()=>{if(run){try{history.pushState({in:1},'')}catch{}if($('quit').open)stay();else askLeave()}else if(!$('home').classList.contains('on'))home()});
 $('bhome').onclick=home;document.querySelectorAll('[data-home]').forEach(b=>b.onclick=home);
 $('bsound').onclick=()=>{sound=!sound;store.set('sound',sound);wake();home()};
 $('bwall').onclick=()=>{const w=new Set(store.get('wall',[]));$('wallgrid').replaceChildren(...pool().map(f=>el('li',w.has(f.id)?'got':'',w.has(f.id)?f.t:String(f.y))));show('wall')};
 
 
-addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if($('play').classList.contains('on')&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(run?.q?.opts[i])answer(i)}
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if($('play').classList.contains('on')&&!run?.paused&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(run?.q?.opts[i])answer(i)}
  });
 
 /* ---------- boot ---------- */
@@ -314,5 +361,6 @@ fetch('trends.json').then(r=>r.json()).then(j=>{TR=j;if($('home').classList.cont
 
 
 </script>
+<script src="arcade.js"></script>
 </body>
 </html>
