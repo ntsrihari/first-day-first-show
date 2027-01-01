@@ -1,9 +1,318 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First Day First Show</title><meta name="description" content="A fast Tamil cinema arcade quiz. Opening soon.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Day First Show</title>
+<meta name="claude:search" content="Fast Tamil cinema arcade quiz. Answer film questions before the marquee bulbs go out, build a whistle streak, and at each interval choose to bank the collection or risk it on another show. Has a meme mode with current Tamil internet trends and meme shouts. Painted cinema hoarding look.">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d3a9e;color:#fff;font:600 1.15rem/1.4 "Anek Tamil",system-ui,sans-serif}
-main{padding:24px;max-width:520px;width:100%;box-sizing:border-box}svg{width:150px;display:block}
-h1{margin:0 0 18px;font-size:clamp(2.2rem,12vw,4rem);line-height:.95;font-weight:800;font-stretch:125%;color:#ffc81a;text-shadow:1px 1px 0 #c4162b,2px 2px 0 #c4162b,3px 3px 0 #c4162b,4px 4px 0 #c4162b,5px 5px 0 #c4162b}
-div{background:#c4162b;border:6px dotted #ffc81a;border-radius:6px;padding:18px 20px}b{display:block;font-size:1.7rem;color:#ffc81a;line-height:1.1}</style></head>
-<body><main><svg viewBox="0 0 150 190" aria-hidden="true"><path d="M8 190 20 138q6-18 30-22l25 12 25-12q24 4 30 22l12 52z" fill="#c4162b"/><path d="M50 116l25 30 25-30-8-10H58z" fill="#ffc81a"/><path d="M55 88h40v24q-20 22-40 0z" fill="#b5642e"/><path d="M38 44q0-30 37-30t37 30v26q-4 34-37 38-33-4-37-38z" fill="#d98343"/><path d="M75 14q37 0 37 30v26q-4 34-37 38z" fill="#b5642e"/><path d="M32 56Q22 4 66 6q46-10 54 20 2 16-6 30-2-18-14-24-34 8-56-2-10 8-12 26z" fill="#1a1030"/><path d="M50 12q20-8 46 2-24-2-46-2z" fill="#5a48b0"/><path d="M38 50h32l4 5h3l4-5h31l-3 16q-14 8-26 0l-5-8h-5l-5 8q-14 8-26 0z" fill="#130b22"/><path d="M44 53h12l-8 12z" fill="#bfe0ff"/><path d="M87 53h12l-8 12z" fill="#bfe0ff"/><path d="M50 84q14-10 25-3 11-7 25 3-12 6-25 1-13 5-25-1z" fill="#1a1030"/><path d="M63 93q12 6 25-2-10 10-25 2z" fill="#fff"/><path d="M22 138q30-8 50 24l-10 28H44q-2-30-22-52z" fill="#ffc81a"/><path d="M28 142q22-2 36 24" stroke="#c4162b" stroke-width="4" fill="none"/></svg><h1>First Day<br>First Show</h1><div><b>Opening soon</b>A Tamil cinema arcade quiz. The reels are with the censor board.</div></main></body></html>
+<style>
+/* layout: a theatre front. Marquee of bulbs on top (the timer), painted board in the middle, paper tickets (answers) below */
+:root{color-scheme:dark;
+--wall:#1d3a9e;--wall2:#142a78;--paint:#ffc81a;--shadow:#c4162b;--chalk:#fff;--dim:#c5d0fb;
+--t1:#ffc2d6;--t2:#ffe58a;--t3:#b9ecc3;--t4:#bfe0ff;--tink:#2a1240;--good:#0c8a4b;--bad:#c4162b;
+--f:"Anek Tamil",system-ui,sans-serif}
+body[data-heat="2"]{--wall:#8a1a86;--wall2:#62105f}
+body[data-heat="3"]{--wall:#b81442;--wall2:#830b2d;--shadow:#3d0524}
+body[data-heat="5"]{--wall:#d2450a;--wall2:#9c2c00;--shadow:#4a0a1c}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--chalk);font:500 17px/1.4 var(--f);transition:background .35s;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#app{max-width:560px;min-height:100%;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.screen{display:none;flex-direction:column;gap:14px;flex:1}.screen.on{display:flex}
+h1,h2,.paint{font-stretch:125%;font-weight:800;margin:0;line-height:.95;color:var(--paint);text-wrap:balance;
+text-shadow:1px 1px 0 var(--shadow),2px 2px 0 var(--shadow),3px 3px 0 var(--shadow),4px 4px 0 var(--shadow),5px 5px 0 var(--shadow)}
+h1{font-size:clamp(2.7rem,14vw,4.4rem)}h2{font-size:1.9rem}
+p{margin:0}.dim{color:var(--dim)}a{color:var(--paint)}
+button{font:700 1.05rem/1.2 var(--f);border:0;border-radius:4px;padding:14px 16px;cursor:pointer;color:var(--tink);background:var(--t2)}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big{background:var(--paint);font-size:1.45rem;font-weight:800;font-stretch:112%;padding:18px;box-shadow:0 6px 0 var(--shadow)}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--shadow)}
+.quiet{background:var(--wall2);color:var(--chalk)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.num{font-variant-numeric:tabular-nums}
+/* marquee */
+#bulbs{display:flex;justify-content:space-between;background:var(--wall2);padding:8px 10px;border-radius:99px}
+#bulbs i{width:10px;height:10px;border-radius:50%;background:#0003;box-shadow:inset 0 0 0 1.5px #ffffff40}
+#bulbs i.lit{background:var(--paint);box-shadow:0 0 9px var(--paint)}
+#bulbs.low i.lit{background:#fff;box-shadow:0 0 12px #fff}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#money{font-size:1.7rem;font-weight:800;font-stretch:112%;line-height:1}
+#lives{display:flex;gap:5px}#lives i{width:20px;height:20px;border-radius:50%;border:5px solid var(--paint)}#lives i.gone{border-color:#ffffff30}
+#whistle{display:flex;align-items:center;gap:10px}
+#meter{flex:1;height:10px;background:var(--wall2);border-radius:9px;overflow:hidden}#meter b{display:block;height:100%;width:0;background:var(--chalk);transition:width .2s}
+#mult{font-size:1.9rem;min-width:2.2em;text-align:right}
+/* board */
+#board{background:var(--wall2);border:4px solid var(--paint);border-radius:6px;padding:16px;min-height:212px;display:flex;flex-direction:column;gap:10px}
+#pay{font-weight:700;text-align:center;font-size:1.1rem}#pay.fast{color:var(--paint);font-size:1.3rem;line-height:1.18}
+#bulbs.read i.lit{animation:glow .5s alternate infinite}@keyframes glow{to{opacity:.55}}
+#ask{font-weight:700;font-size:1.2rem;color:var(--paint)}
+.clue{font-size:1.06rem;animation:in .25s}.clue b{font-size:1.25rem;font-weight:800}
+.clue.wait{opacity:.45;animation:none}
+@keyframes in{from{transform:translateX(18px)}}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ticket{position:relative;min-height:clamp(76px,14vh,116px);font-size:1.12rem;padding:12px 10px 12px 20px;text-align:left;border-radius:3px;overflow-wrap:anywhere;
+-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000);mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000)}
+.ticket:nth-child(1){background:var(--t1)}.ticket:nth-child(2){background:var(--t2)}.ticket:nth-child(3){background:var(--t3)}.ticket:nth-child(4){background:var(--t4)}
+.ticket small{display:block;font-weight:500;font-size:.85rem}
+.ticket.right{background:var(--good);color:#fff;animation:pop .3s}.ticket.wrong{background:var(--bad);color:#fff}.ticket.fade{opacity:.35}
+@keyframes pop{40%{transform:scale(1.08)}}
+.shake{animation:shake .3s}@keyframes shake{20%{transform:translate(-9px,3px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(3px)}}
+#shout{position:fixed;left:0;right:0;top:36%;text-align:center;pointer-events:none;z-index:8;font-size:clamp(2.8rem,15vw,5rem);opacity:0}
+#shout.go{animation:shout .75s}@keyframes shout{0%{opacity:0;transform:scale(2.2) rotate(-7deg)}18%,70%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(.95) rotate(-5deg)}}
+/* home and end */
+.front{display:grid;grid-template-columns:1fr clamp(96px,26vw,150px);gap:8px;align-items:end}.front h1{font-size:clamp(1.7rem,9.3vw,4.2rem);white-space:nowrap}.front p{margin-top:12px;font-weight:600}
+#app:has(#home.on){max-width:940px}
+.feature{position:relative;text-align:left;background:var(--shadow);color:#fff;border-radius:8px;padding:26px 24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 0 #7d0a1a}
+.feature:active{transform:translateY(4px);box-shadow:0 2px 0 #7d0a1a}
+.feature strong{font-size:clamp(1.7rem,7.6vw,2.7rem);line-height:1;font-weight:800;font-stretch:120%;color:var(--paint)}.feature span{font-weight:600}.kick{font-size:.95rem}
+.lamps{position:absolute;inset:7px;border-radius:5px;border:6px dotted var(--paint);animation:lamps 1s steps(2) infinite;pointer-events:none}@keyframes lamps{50%{border-color:#fff3c4}}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(min-width:760px){#posters{grid-template-columns:repeat(4,1fr)}}
+.poster{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:4px;overflow:hidden;background:var(--c);color:#fff;border:4px solid #fff;transition:transform .15s}
+.poster:nth-child(odd){transform:rotate(-.7deg)}.poster:nth-child(even){transform:rotate(.6deg)}.poster:hover{transform:translateY(-4px)}.poster:active{transform:scale(.97)}
+.poster svg{display:block;width:100%;height:auto}.poster div{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.poster strong{font-size:1.22rem;line-height:1.02;font-weight:800;font-stretch:112%;color:var(--paint);text-shadow:1px 1px 0 #0006,2px 2px 0 #0006}
+.poster span{font-size:.93rem;font-weight:500;line-height:1.25}.poster em{font-style:normal;font-weight:700;font-size:.85rem;margin-top:auto;padding-top:4px}
+#lives.off{visibility:hidden}.front svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--wall2);border-radius:6px}.stats div{padding:12px}
+.stats b{display:block;font-size:1.25rem;font-weight:800;line-height:1.15}.stats span{font-size:.9rem;color:var(--dim)}
+.bar{height:12px;background:var(--wall2);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;background:var(--paint);transition:width .9s}
+ul{list-style:none;margin:0;padding:0}
+.reel li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #ffffff2e}
+#wallgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+#wallgrid li{min-height:66px;border-radius:3px;padding:8px;font-weight:700;font-size:.88rem;line-height:1.15;background:var(--wall2);color:var(--dim)}
+#wallgrid li.got{color:var(--tink)}#wallgrid li.got:nth-child(4n){background:var(--t1)}#wallgrid li.got:nth-child(4n+1){background:var(--t2)}#wallgrid li.got:nth-child(4n+2){background:var(--t3)}#wallgrid li.got:nth-child(4n+3){background:var(--t4)}
+.hot{display:flex;flex-wrap:wrap;gap:6px}.hot span{background:var(--wall2);border-radius:3px;padding:4px 9px;font-size:.9rem;font-weight:600}
+#ask .tag{display:block;font-size:.85rem;color:var(--chalk);font-weight:600}
+.opt{padding:6px 10px;border-radius:3px;background:#f2f4fd}.opt.a{background:#cdeed8;font-weight:700}
+/* censor board */
+.cert{background:#fff;color:#1b1b2b;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.cert h3{margin:0;font-size:1.5rem;line-height:1.1;font-weight:800}.cert a{color:#1d3a9e}
+.cert dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}.cert dt{color:#5b5f78}.cert dd{margin:0;font-weight:600}
+.cert textarea{width:100%;font:500 1rem/1.4 var(--f);color:#1b1b2b;background:#f2f4fd;border:1.5px solid #c3cae8;border-radius:4px;padding:10px;resize:vertical;min-height:78px}
+.flag{background:#ffe58a;border-radius:3px;padding:6px 10px;font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs button{flex:none;padding:10px 12px;font-size:.95rem;background:var(--wall2);color:var(--chalk)}.tabs button[aria-pressed="true"]{background:var(--paint);color:var(--tink)}
+.yes{background:var(--good);color:#fff}.no{background:var(--bad);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#shout.go{animation:shout .75s!important}}
+</style>
+</head>
+<body data-heat="1">
+<canvas id="fx"></canvas><div id="shout" class="paint" aria-hidden="true"></div>
+<div id="app">
+<section class="screen on" id="home">
+ <header class="front"><div><h1>First Day<br>First Show</h1><p>Tamil cinema, at full volume.</p></div><div id="hero"></div></header>
+ <button id="bdaily" class="feature"><span class="lamps" aria-hidden="true"></span><span class="kick" id="dkick">Today's show</span><strong id="dtitle">Play today's show</strong><span id="dsub"></span></button>
+ <div><div class="hud"><strong id="rank"></strong><span class="dim num" id="rnext"></span></div><div class="bar"><b id="rbar"></b></div></div>
+ <div class="hud"><h2>Now showing</h2><span class="dim" id="count"></span></div>
+ <div id="posters" class="posters"></div>
+ <div id="hotrow"><strong>Trending this week</strong><p id="hot" class="hot"></p></div>
+ <div class="stats"><div><b class="num" id="sbest"></b><span>Best collection</span></div><div><b class="num" id="sdays"></b><span>Days in a row</span></div><div><b class="num" id="swall"></b><span>Films on wall</span></div></div>
+ <div class="row"><button class="quiet" id="bwall">Film wall</button><button class="quiet" id="bsound"></button></div>
+ <p class="dim" id="note"></p>
+</section>
+<section class="screen" id="play">
+ <div id="bulbs" role="timer" aria-label="Time left"></div>
+ <div class="hud"><span id="money" class="num"></span><span class="dim" id="showno"></span><span id="lives"></span></div>
+ <div id="whistle"><span>Whistles</span><div id="meter"><b></b></div><span id="mult" class="paint"></span></div>
+ <p id="pay" class="num"></p>
+ <div id="board"><div id="ask"></div><div id="clues" aria-live="polite"></div></div>
+ <div id="opts"></div>
+</section>
+<section class="screen" id="interval">
+ <h1 lang="ta" style="font-size:clamp(2rem,11.5vw,3.6rem);font-stretch:88%;line-height:1.25">இடைவேளை</h1><h2>Interval</h2>
+ <p>Your collection so far</p><p class="paint num" id="ipot" style="font-size:3rem"></p>
+ <button class="big" id="bnext"></button>
+ <button id="bbank">Take it home</button>
+ <p class="dim" id="irisk"></p>
+</section>
+<section class="screen" id="end">
+ <h1 id="etitle"></h1>
+ <p class="paint num" id="escore" style="font-size:2.8rem"></p><p id="esay" style="font-weight:700;font-size:1.2rem"></p><p id="enear"></p><p id="etime" class="dim num"></p>
+ <div><div class="hud"><strong id="erank"></strong><span class="dim num" id="ernext"></span></div><div class="bar"><b id="erbar"></b></div></div>
+ <button class="big" id="bagain">Next show</button>
+ <div class="row"><button id="bshare">Copy result</button><button class="quiet" id="bhome">Theatre front</button></div>
+ <h2>Try another</h2><div id="more" class="posters"></div>
+ <ul class="reel" id="ereel"></ul>
+ <p class="dim">Film facts and plot lines are adapted from Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</section>
+<section class="screen" id="wall"><div class="hud"><h2>Film wall</h2><button class="quiet" data-home>Back</button></div><p>Name a film correctly and its ticket goes up here.</p><ul id="wallgrid"></ul></section>
+
+</div>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('fdfs:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('fdfs:'+k,JSON.stringify(v))}catch{}}};
+const today=(()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)})();
+const cash=l=>l>=100?`₹${(l/100).toFixed(2)} crore`:`₹${Math.round(l)} lakh`;
+const iso=new Date().toLocaleDateString('en-CA');
+const nm=f=>/\(\d{4}\)$/.test(f.t)?f.t:`${f.t} (${f.y})`;
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let admin=false,TR=[],ALL=[],byId={},decisions={},db=null,dbReady=false;
+
+/* ---------- sound: everything is synthesised, no samples ---------- */
+let ac,sound=store.get('sound',true),beatT;
+function tone(f,t,d,type='sine',v=.2,to){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function slap(t,v=.12,hz=1800){if(!sound||!ac)return;const n=ac.createBufferSource(),b=ac.createBuffer(1,2400,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=hz;g.gain.value=v*3;n.buffer=b;n.connect(f).connect(g).connect(ac.destination);n.start(t)}
+const thud=(t,v=.4)=>tone(150,t,.16,'sine',v,48);
+function wake(){if(!ac)try{ac=new AudioContext()}catch{}ac?.resume?.()}
+const sfx={
+ hit(n){const t=ac?.currentTime??0;thud(t);slap(t);const f=440*2**(Math.min(n,14)/12);tone(f,t+.03,.12,'square',.07);tone(f*1.5,t+.1,.18,'square',.07)},
+ whistle(){const t=ac?.currentTime??0;tone(1500,t,.14,'sine',.12,2600);tone(2600,t+.15,.3,'sine',.12,1700)},
+ miss(){const t=ac?.currentTime??0;tone(200,t,.4,'sawtooth',.12,60);thud(t,.5)},
+ tick(){tone(1200,ac?.currentTime??0,.04,'square',.04)},
+ win(){const t=ac?.currentTime??0;[0,4,7,12,16,19].forEach((s,i)=>{tone(392*2**(s/12),t+i*.09,.35,'square',.07);thud(t+i*.09,.3)});[.6,.75,.9].forEach(x=>{slap(t+x,.2);thud(t+x)})}};
+// a 6/8 street-drum pattern that speeds up with the streak and as bulbs run out
+const PAT=['T','','s','T','s','s'];let step=0;
+function beat(){clearTimeout(beatT);if(!run||!run.live)return;const t=ac?.currentTime??0,p=PAT[step++%6];if(p==='T')thud(t,.22);else if(p)slap(t,.05,2600);
+ beatT=setTimeout(beat,(150-run.mult*9)*(run.left<.3?.72:1))}
+
+/* ---------- torn paper, thrown the way a front-row crowd does ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function paper(n,x=innerWidth/2,y=innerHeight*.55,p=1){if(calm)n=Math.min(n,12);for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,s=(5+Math.random()*13)*p;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*6,w:5+Math.random()*9,h:3+Math.random()*6,c:['#ffc2d6','#ffe58a','#b9ecc3','#bfe0ff','#fff','#ffc81a'][i%6],l:110+Math.random()*50})}
+ if(!raf)raf=requestAnimationFrame(draw)}
+function draw(){const r=devicePixelRatio||1;if(cv.width!==Math.round(innerWidth*r)||cv.height!==Math.round(innerHeight*r)){cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r)}cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+ bits=bits.filter(b=>--b.l>0&&b.y<innerHeight+20);for(const b of bits){b.vy+=.32;b.vx*=.97;b.vy*=.97;b.x+=b.vx+Math.sin(b.l/9);b.y+=b.vy;b.r+=.12;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.globalAlpha=Math.min(1,b.l/25);cx.fillRect(-b.w/2,-b.h/2*Math.cos(b.r*2),b.w,b.h);cx.restore()}
+ raf=bits.length?requestAnimationFrame(draw):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight)}
+/* meme shouts. People first: a hit on an Ajith film answers in Ajith fan language */
+const FAN=[[f=>f.m?.some(x=>/^Anirudh/.test(x)),['Anirudh the GOAT','Aniiii!','GOAT mode']],[f=>f.m?.some(x=>/Abhyankkar/.test(x)),['iSai Abhyankkar!','Sai speed!']],[f=>f.s?.some(x=>/^Ajith/.test(x)),['Inna thala?','Amukku dumukku amal dumal!','Thala padam naale Rohini dhaan!','Thala da!']],
+ [f=>f.s?.includes('Rajinikanth'),['Thalaivaaa!','Style da!']],[f=>f.s?.includes('Vijay'),['Thalapathyyy!','Kacheri started!']],[f=>f.s?.some(x=>/^Kamal/.test(x)),['Aandavarey!','Ulaganayagan!']],[f=>f.s?.includes('Suriya'),['Suriya comeback!','Anbaana fans!']],[f=>f.s?.includes('Vijay Sethupathi'),['Makkal Selvan!']],[f=>f.s?.includes('Dhanush'),['D da!']],[f=>f.m?.some(x=>/^Yuvan/.test(x)),['U1 da!','Little Maestro!']],[f=>f.m?.some(x=>/Rahman/.test(x)),['Isai Puyal!','ARR forever!']],[f=>f.m?.some(x=>/^Ilai/.test(x)),['Raja raja dhaan!','Isaignani!']],[f=>/Mamitha/.test(f.t),['Matha Pitha Mamitha!']],[f=>/Vicky/.test(f.t),['Vangal Pulla Vicky!']],[f=>/Sai/.test(f.t),['iSai Abhyankkar!']],[f=>/Anirudh/.test(f.t),['Anirudh the GOAT']],[f=>/thala/i.test(f.t),['Inna thala?']]];
+const SAY={hit:['Semma!','Vera level!','Kola mass!','Gethu!','Sirappu!','Tharamana sambavam!','Pakka!','Marana mass!','Therikka vidalama?'],flop:['Vada poche!','Why blood? Same blood','Ennama ippadi panreenga?','Aaniye pudunga venaam','Varum… aana varaadhu','Sodhappal!'],late:['Tea innum varala','Thoongiteengala?','Bulb!'],win:['Sirappana tharamana sambavam.','Blockbuster da. Theatre full-a whistle.','Kacheri aarambam.'],lose:['Vada poche.','Second half konjam lag.','Padam pochu, aana adutha show irukku.','Screenplay weak. Try again.']};
+const say=a=>a[Math.floor(Math.random()*a.length)];
+function cheer(f){const m=FAN.filter(x=>x[0](f));return m.length&&Math.random()<.75?say(say(m)[1]):say(SAY.hit)}
+function shout(t){const s=$('shout');s.textContent=t;s.style.fontSize=t.length>9?`min(${Math.max(7,130/t.length)}vw,4rem)`:'';s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
+function shake(){const a=$('play');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+
+/* ---------- an original hoarding cutout, painted in flat planes ---------- */
+$('hero').innerHTML=`<svg viewBox="0 0 150 190" aria-hidden="true"><path d="M8 190 20 138q6-18 30-22l25 12 25-12q24 4 30 22l12 52z" fill="#c4162b"/><path d="M50 116l25 30 25-30-8-10H58z" fill="#ffc81a"/><path d="M55 88h40v24q-20 22-40 0z" fill="#b5642e"/><path d="M38 44q0-30 37-30t37 30v26q-4 34-37 38-33-4-37-38z" fill="#d98343"/><path d="M75 14q37 0 37 30v26q-4 34-37 38z" fill="#b5642e"/><path d="M32 56Q22 4 66 6q46-10 54 20 2 16-6 30-2-18-14-24-34 8-56-2-10 8-12 26z" fill="#1a1030"/><path d="M50 12q20-8 46 2-24-2-46-2z" fill="#5a48b0"/><path d="M38 50h32l4 5h3l4-5h31l-3 16q-14 8-26 0l-5-8h-5l-5 8q-14 8-26 0z" fill="#130b22"/><path d="M44 53h12l-8 12z" fill="#bfe0ff"/><path d="M87 53h12l-8 12z" fill="#bfe0ff"/><path d="M50 84q14-10 25-3 11-7 25 3-12 6-25 1-13 5-25-1z" fill="#1a1030"/><path d="M63 93q12 6 25-2-10 10-25 2z" fill="#fff"/><path d="M22 138q30-8 50 24l-10 28H44q-2-30-22-52z" fill="#ffc81a"/><path d="M28 142q22-2 36 24" stroke="#c4162b" stroke-width="4" fill="none"/></svg>`;
+
+/* ---------- question maker: every question is derived from approved film records ---------- */
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mix=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const crew=f=>[...new Set([...f.d,...f.s,...f.m])];
+const stem=t=>t.toLowerCase().split(/[\s:]/)[0];
+function rivals(f,pool,r,bad=()=>false){ // believable wrong answers: shared people and nearby years first
+ const c=crew(f);return pool.filter(x=>x.id!==f.id&&stem(x.t)!==stem(f.t)&&!bad(x)).map(x=>[x,crew(x).filter(p=>c.includes(p)).length*3-Math.abs(x.y-f.y)*.2+r()*4]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+const MAKERS={
+ plot(pool,r){const f=mix(pool,r)[0],w=rivals(f,pool,r);if(w.length<3)return;return{f,ask:'Name the film from its story',lines:f.clues.map(x=>[x]),opts:mix([f,...w],r).map(x=>({t:x.t,id:x.id})),time:21,base:14}},
+ crew(pool,r){const f=mix(pool.filter(x=>x.m.length),r)[0];if(!f)return;const w=rivals(f,pool,r,x=>x.d[0]===f.d[0]&&x.s.includes(f.s[0]));if(w.length<3)return;
+  const L=[['Year ',String(f.y)],['Music ',f.m[0]],['Director ',f.d[0]],['Star ',f.s[0]]];return{f,ask:'Whose credits are these?',lines:L,opts:mix([f,...w],r).map(x=>({t:x.t,id:x.id})),time:13,base:10}},
+ link(pool,r){for(const a of mix(pool,r).slice(0,12))for(const b of mix(pool,r)){if(a.id===b.id||stem(a.t)===stem(b.t))continue;const s=crew(a).filter(p=>crew(b).includes(p));if(s.length!==1)continue;
+  const no=mix([...new Set(rivals(a,pool,r).concat(rivals(b,pool,r),pool).flatMap(x=>x.s.slice(0,2)))].filter(p=>!crew(a).includes(p)&&!crew(b).includes(p)).slice(0,8),r).slice(0,3);if(no.length<3)continue;
+  return{f:a,ask:'Who connects these two films?',lines:[['',nm(a)],['',nm(b)]],opts:mix([s[0],...no],r).map(t=>({t,id:t})),ans:s[0],time:11,base:12}}},
+ odd(pool,r){const m={};pool.forEach(f=>f.s.slice(0,3).forEach(p=>(m[p]??=[]).push(f)));const c=mix(Object.entries(m).filter(e=>e[1].length>=3),r)[0];if(!c)return;const[p,fs]=c,t3=mix(fs,r).slice(0,3),o=rivals(t3[0],pool,r,x=>crew(x).includes(p))[0];if(!o)return;
+  return{f:o,ask:`Three of these star ${p}. Which one doesn't?`,lines:[],opts:mix([...t3,o],r).map(x=>({t:x.t,id:x.id,sub:String(x.y)})),time:10,base:11}},
+ trend(pool,r,used){const c=mix(trends().filter(x=>!used.has(x.id)),r)[0];if(!c)return;return{f:{id:c.id,t:c.tag,trend:1,src:c.src[0]},ask:c.ask,lines:c.lines.map(x=>[x]),label:c.tag,opts:mix(c.opts,r).map(t=>({t,id:t})),ans:c.ans,time:12,base:13}},
+ first(pool,r){const s=mix(pool,r)[0],c=mix(pool.filter(x=>x.id!==s.id&&Math.abs(x.y-s.y)<15),r),pick=[s];for(const x of c)if(pick.length<4&&pick.every(p=>Math.abs(p.y-x.y)>=2))pick.push(x);if(pick.length<4)return;const f=[...pick].sort((a,b)=>a.y-b.y)[0];
+  return{f,ask:'Which of these released first?',lines:[],opts:mix(pick,r).map(x=>({t:x.t,id:x.id,after:String(x.y)})),time:9,base:11}}};
+const ORDER=['crew','odd','link','first','trend','link','odd','plot'];// eight questions a show, the plot question is the climax
+// every game on the wall. kinds: question types it uses, in order
+const MODES={daily:{n:"Today's show",kinds:ORDER},
+ blast:{n:'60-second blast',d:'One minute. As many hits as you can.',c:'#c2410c',kinds:['first','crew','odd','trend','link']},
+ meme:{n:'Meme show',d:'This week’s edits, chants and songs.',c:'#c0267a',kinds:['trend']},
+ plot:{n:'Kadhai sollu',d:'Read the story. Name the film.',c:'#5b2a9d',kinds:['plot']},
+ crew:{n:'Title card',d:'Year, music, director, star. Which film?',c:'#0a6b52',kinds:['crew']},
+ link:{n:'Common factor',d:'Two films, one person in both.',c:'#0b6d86',kinds:['link']},
+ odd:{n:'Odd one out',d:'Three share a star. Catch the fourth.',c:'#a3152a',kinds:['odd']},
+ first:{n:'Which came first?',d:'Four films. Pick the oldest.',c:'#8a5a00',kinds:['first']},
+ mix:{n:'Matinee',d:'All the games mixed, never the same.',c:'#3b2fb0',kinds:ORDER}};
+const Y='#ffc81a',K='#1a1030',T='#ffc2d6',G='#b9ecc3',B='#bfe0ff';
+const head=(x,y,c,o='')=>`<path d="M${x-15} ${y+38}q0-20 15-20t15 20z" fill="${c}"/><circle cx="${x}" cy="${y+6}" r="11" fill="#d98343"/><path d="M${x-12} ${y+3}q2-13 13-12 11 0 11 11-12-5-24 1z" fill="${K}"/>${o}`;
+const ART={
+ blast:`<g stroke="#fff3c4" stroke-width="5" stroke-linecap="round"><path d="M118 22l10-10M126 34h14M122 46l11 8M106 16l-1-13"/></g><path d="M78 46q12-22 32-16" stroke="#fff" stroke-width="4" fill="none"/><circle cx="110" cy="30" r="7" fill="${Y}"/><rect x="48" y="44" width="40" height="56" rx="5" fill="#d1122b"/><path d="M48 58h40v9H48zM48 80h40v9H48z" fill="${Y}"/><rect x="44" y="40" width="48" height="9" rx="3" fill="${K}"/>`,
+ meme:`<rect x="48" y="8" width="54" height="92" rx="9" fill="${K}"/><rect x="53" y="17" width="44" height="72" fill="${T}"/>${head(75,36,'#c4162b',`<path d="M62 40h26l-2 8h-9l-2-4-2 4h-9z" fill="${K}"/>`)}<path d="M112 62q14-15 22 0 2 12-22 26-24-14-22-26 8-15 22 0z" fill="#ff2d55" transform="translate(6 -8) scale(.95)"/><path d="M14 40l22 10v-20zM20 66l16-3" fill="${Y}" stroke="${Y}" stroke-width="4"/>`,
+ plot:`<path d="M20 30q28-10 55 5 27-15 55-5v60q-28-9-55 6-27-15-55-6z" fill="#fff"/><path d="M75 35v61" stroke="${K}" stroke-width="3"/><g stroke="#8d7cc0" stroke-width="5"><path d="M31 46h32M31 58h32M31 70h20"/></g><text x="102" y="78" font-size="46" font-weight="800" text-anchor="middle" fill="#c4162b">?</text>`,
+ crew:`<path d="M24 30l100-18 4 17-100 18z" fill="#fff"/><path d="M40 27l12 17 17-3-12-17zM74 21l12 17 17-3-12-17z" fill="${K}"/><rect x="28" y="46" width="98" height="52" rx="3" fill="${K}"/><g stroke="${Y}" stroke-width="5"><path d="M38 60h50M38 73h74M38 86h34"/></g>`,
+ link:`<rect x="12" y="22" width="48" height="66" rx="3" fill="${T}"/><rect x="90" y="22" width="48" height="66" rx="3" fill="${G}"/><path d="M46 55h58" stroke="${Y}" stroke-width="7" stroke-dasharray="9 6"/>${head(75,34,'#c4162b')}`,
+ odd:`${head(30,44,B)}${head(61,44,B)}${head(92,44,B)}<path d="M107 12h34v86h-34z" fill="${Y}"/>${head(124,38,'#c4162b',`<path d="M111 41h26l-2 7h-8l-3-3-3 3h-8z" fill="${K}"/>`)}`,
+ first:`<g font-weight="800" font-size="22" text-anchor="middle" fill="${K}"><rect x="12" y="52" width="58" height="42" rx="3" fill="${G}"/><text x="41" y="81">1987</text><rect x="46" y="28" width="58" height="42" rx="3" fill="${T}"/><text x="75" y="57">1995</text><rect x="82" y="8" width="58" height="42" rx="3" fill="${Y}"/><text x="111" y="37">2022</text></g>`,
+ mix:`<circle cx="75" cy="52" r="27" fill="${Y}"/><g stroke="${Y}" stroke-width="7" stroke-linecap="round"><path d="M75 8v6M75 90v6M31 52h-7M126 52h-7M43 20l5 5M107 84l-5-5M43 84l5-5M107 20l-5 5"/></g><path d="M58 47h34l-3 12H78l-3-5-3 5H61z" fill="${K}"/>`};
+function posters(box,ids){box.replaceChildren(...ids.map(id=>{const m=MODES[id],b=el('button','poster'),d=el('div'),best=store.get('best:'+id,0);b.style.setProperty('--c',m.c);b.innerHTML=`<svg viewBox="0 0 150 106" aria-hidden="true">${ART[id]}</svg>`;
+ d.append(el('strong','',m.n),el('span','',m.d),el('em','num',best?`Your best: ${cash(best)}`:'Not played yet'));b.append(d);b.onclick=()=>start(id);return b}))}
+function make(pool,r,i,used,mode){const ks=MODES[mode].kinds,wide=Math.min(pool.length,Math.max(40,30+i*6)),top=pool.slice(0,wide);
+ for(let k=0;k<30;k++){const kind=k<5?ks[i%ks.length]:k<15?(ks[0]==='trend'?ORDER[i%8]:ks[i%ks.length]):k<26?(ks.length===1&&ks[0]!=='trend'?ks[0]:'crew'):'crew',q=MAKERS[kind](top,r,used);if(q&&(k>25||!used.has(q.f.id))){used.add(q.f.id);q.kind=kind;q.ans??=q.f.id;return q}}}
+
+/* ---------- the run ---------- */
+const N=22;for(let i=0;i<N;i++)$('bulbs').append(el('i'));
+let run=null;
+const approved=()=>ALL.filter(f=>decisions[f.id]?.s==='y').map(f=>({...f,clues:decisions[f.id].c??f.clues}));
+// trend cards expire by date. Once any card has been approved, only approved cards play; before that, unflagged ones preview
+const live=()=>TR.filter(c=>(!c.until||c.until>=iso)&&decisions[c.id]?.s!=='n');
+function trends(){const any=Object.entries(decisions).some(([id,d])=>id.startsWith('T-')&&d.s==='y');return live().filter(c=>any?decisions[c.id]?.s==='y':!c.flags.length)}
+function pool(){const a=approved();return a.length>=30?a:ALL.filter(f=>decisions[f.id]?.s!=='n'&&!f.flags.length)}
+function start(mode){wake();const daily=mode==='daily';const p=pool();if(p.length<12){$('note').textContent='The next show is not ready yet. Try again soon.';return}
+ run={daily,mode,blast:mode==='blast',r:rng(daily?today*7919+13:Date.now()),pool:p,i:0,pot:0,lives:3,streak:0,mult:1,show:1,used:new Set(),log:[],times:[],marks:[],live:false,left:1};if(run.blast)run.end=performance.now()+60000;$('lives').classList.toggle('off',run.blast);step=0;show('play');ask()}
+function hud(){const R=run;document.body.dataset.heat=R.mult;$('money').textContent=cash(R.pot);$('showno').textContent=R.blast?`${R.log.filter(x=>x.ok).length} hits`:`Show ${R.show}, ${R.i%8+1} of 8`;
+ $('lives').replaceChildren(...[0,1,2].map(i=>el('i',i<R.lives?'':'gone')));$('lives').setAttribute('aria-label',R.lives+' reels left');$('lives').setAttribute('role','img');
+ $('mult').textContent='×'+R.mult;const next={1:3,2:6,3:10,5:10}[R.mult],prev={1:0,2:3,3:6,5:0}[R.mult];$('meter').firstChild.style.width=(R.mult===5?100:(R.streak-prev)/(next-prev)*100)+'%'}
+function ask(){const R=run,q=R.q=make(R.pool,R.r,R.i,R.used,R.mode);if(!q)return finish(true);
+ hud();$('pay').classList.remove('fast');$('ask').textContent=q.ask;$('clues').replaceChildren();q.lines.forEach(l=>{const d=el('p','clue');if(l.length===1)d.textContent=l[0];else{d.append(l[0]);d.append(el('b','',l[1]))}$('clues').append(d)});
+ $('opts').replaceChildren(...q.opts.map((o,i)=>{const b=el('button','ticket',o.t);if(o.sub)b.append(el('small','',o.sub));b.onclick=()=>answer(i);return b}));
+ q.ms=Math.max(6000,q.time*1000*(1-.13*(R.show-1)));
+ // the whole question is up before the clock starts; longer questions get longer to read
+ const words=(q.ask+' '+q.lines.flat().join(' ')+' '+q.opts.map(o=>o.t).join(' ')).split(/\s+/).length;
+ q.read=Math.min(9000,700+words*130);if(R.blast)q.read=0;R.t=performance.now()+q.read;R.left=1;R.live=true;R.ticked=0;beat();requestAnimationFrame(frame)}
+// Speed pays: ×3 for an answer within 2 seconds of the clock starting, sliding to ×1 at 10 seconds
+const speed=sec=>Math.round(Math.max(1,Math.min(3,3-(sec-2)*.25))*100)/100;
+const pay=(R,sec)=>Math.round(R.q.base*speed(sec)*R.mult*R.show);
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(run?.live&&hiddenAt){const gone=performance.now()-hiddenAt;run.t+=gone;run.end+=gone}});
+function frame(now){const R=run;if(!R?.live)return;const q=R.q,sec=Math.max(0,(now-R.t)/1000),left=R.left=Math.max(0,R.blast?(R.end-now)/60000:1-sec*1000/q.ms),lit=Math.ceil(left*N);
+ [...$('bulbs').children].forEach((b,i)=>b.classList.toggle('lit',i<lit));$('bulbs').classList.toggle('low',left<.3);$('bulbs').classList.toggle('read',sec===0);
+ $('pay').textContent=(sec===0?'Read it. Answer now for ':'Answer now for ')+cash(pay(R,sec));
+ if(left<.3&&lit!==R.ticked){R.ticked=lit;sfx.tick()}
+ if(left<=0){if(R.blast){R.live=false;clearTimeout(beatT);return finish(true)}return answer(-1)};requestAnimationFrame(frame)}
+function answer(i){const R=run;if(!R?.live)return;R.live=false;clearTimeout(beatT);const sec=Math.max(0,(performance.now()-R.t)/1000),q=R.q,ok=i>=0&&q.opts[i].id===q.ans,bs=[...$('opts').children];
+ bs.forEach((b,k)=>{b.disabled=true;const right=q.opts[k].id===q.ans;b.classList.add(right?'right':k===i?'wrong':'fade');if(q.opts[k].after)b.append(el('small','',q.opts[k].after))});
+ R.log.push({f:q.f,ok});let wait;
+ if(ok){R.streak++;const was=R.mult;R.mult=R.streak>=10?5:R.streak>=6?3:R.streak>=3?2:1;const gain=pay(R,sec),from=R.pot;R.pot+=gain;R.times.push(sec);
+  $('pay').textContent=`${sec.toFixed(1)} s, speed ×${speed(sec)}: +${cash(gain)}`;$('pay').classList.toggle('fast',sec<=2);
+  const w=store.get('wall',[]);if(!q.f.trend&&!w.includes(q.f.id)){w.push(q.f.id);store.set('wall',w)}
+  const b=bs[i].getBoundingClientRect();paper(14+R.mult*12,b.x+b.width/2,b.y);sfx.hit(R.streak);
+  if(R.mult>was){sfx.whistle();shout({2:'விசில்!',3:'தெறி!',5:'மாஸ்!'}[R.mult]);paper(80,innerWidth/2,innerHeight,1.6)}else shout(cheer(q.f));
+  hud();roll($('money'),from,R.pot);wait=R.mult>was?1000:800}
+ else{$('pay').textContent=i<0?'Out of time':'No collection';R.streak=0;R.mult=1;if(R.blast)R.end-=3000;else R.lives--;sfx.miss();shake();navigator.vibrate?.(80);hud();shout(say(i<0?SAY.late:SAY.flop));wait=R.blast?800:1500}
+ R.marks.push(ok?'🟩':'🟥');R.i++;if(R.blast){wait=Math.min(wait,800);if(ok&&wait>450)wait=450;R.end+=wait}
+ setTimeout(()=>{if(run!==R)return;if(R.lives<=0)finish(false);else if(R.i%8===0&&!R.blast)interval();else ask()},wait)}
+function roll(n,a,b){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450);n.textContent=cash(a+(b-a)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(t0)}
+function interval(){const R=run;sfx.win();paper(140,innerWidth/2,innerHeight,1.7);show('interval');roll($('ipot'),0,R.pot);
+ $('bnext').textContent=`Go for show ${R.show+1}: every hit pays ×${R.show+1}`;$('bbank').textContent=`Take ${cash(R.pot)} home`;
+ $('irisk').textContent=`The bulbs run faster next show. You have ${R.lives} reel${R.lives===1?'':'s'} left. Lose them all and you keep only a quarter.`}
+$('bnext').onclick=()=>{run.show++;if(run.lives<3)run.lives++;run.marks.push('\n');show('play');ask()};$('bbank').onclick=()=>finish(true);
+const RANKS=[[0,'Background dancer'],[300,'Hero’s friend'],[1200,'Second hero'],[3500,'Hero'],[9000,'Mass hero'],[20000,'Silver jubilee star'],[50000,'Box office legend']];
+function rankUI(a,b,c){const t=store.get('total',0),k=RANKS.findLastIndex(r=>t>=r[0]),n=RANKS[k+1];$(a).textContent=RANKS[k][1];$(b).textContent=n?`${cash(n[0]-t)} to ${n[1]}`:'Top rank';$(c).style.width=(n?(t-RANKS[k][0])/(n[0]-RANKS[k][0])*100:100)+'%';return k}
+function finish(won){const R=run;R.live=false;const keep=won?R.pot:Math.round(R.pot/4),best=store.get('best',0),before=RANKS.findLastIndex(r=>store.get('total',0)>=r[0]);
+ store.set('total',store.get('total',0)+keep);if(keep>store.get('best:'+R.mode,0))store.set('best:'+R.mode,keep);if(keep>best)store.set('best',keep);
+ const d=store.get('days',{n:0,last:0});if(d.last!==today)store.set('days',{n:d.last===today-1?d.n+1:1,last:today});if(R.daily&&!store.get('daily:'+today))store.set('daily:'+today,keep);
+ document.body.dataset.heat=won?3:1;show('end');$('etitle').textContent=R.blast?`${R.log.filter(x=>x.ok).length} hits!`:won?'Housefull!':'Show over';roll($('escore'),0,keep);
+ $('esay').textContent=say(won?SAY.win:SAY.lose);$('etime').textContent=R.times.length?`Fastest hit ${Math.min(...R.times).toFixed(1)} s, average ${(R.times.reduce((a,b)=>a+b,0)/R.times.length).toFixed(1)} s.`:'';const again=R.daily?'mix':R.mode;$('bagain').textContent=again==='mix'?'Play a matinee':'Play again';$('bagain').onclick=()=>start(again);posters($('more'),mix(Object.keys(ART).filter(k=>k!==again),Math.random).slice(0,2));const k=rankUI('erank','ernext','erbar');
+ $('enear').textContent=k>before?`Promoted. You are now: ${RANKS[k][1]}.`:keep>best?'That is your best collection yet.':!won&&R.pot>best?`You had ${cash(R.pot)} on the table. Banking it would have been your best.`:`${cash(best-keep+1)} more would beat your best.`;
+ if(won||keep>best||k>before){sfx.win();paper(200,innerWidth/2,innerHeight,1.9)}
+ const seen=new Set();$('ereel').replaceChildren(...R.log.filter(x=>!seen.has(x.f.id)&&seen.add(x.f.id)).map(({f,ok})=>{const li=el('li'),a=el(f.trend&&!f.src?'span':'a','',f.trend?f.t:nm(f));a.href=f.trend?f.src:'https://en.wikipedia.org/wiki/'+encodeURIComponent(f.page.replace(/ /g,'_'));li.append(a,el('span','',ok?'Hit':'Missed'));return li}));
+ $('bshare').textContent='Copy result';$('bshare').onclick=async()=>{try{await navigator.clipboard.writeText(`First Day First Show, ${MODES[R.mode].n}\n${R.marks.join('')}\n${won?'Housefull':'Show over'}: ${cash(keep)}`);$('bshare').textContent='Copied'}catch{$('bshare').textContent='Copying is blocked here'}};run=null}
+$('bdaily').onclick=()=>start(store.get('daily:'+today)==null?'daily':'mix');
+function home(){document.body.dataset.heat=1;show('home');const played=store.get('daily:'+today),d=store.get('days',{n:0,last:0}),a=approved().length;
+ const h=Math.ceil((new Date().setHours(24,0,0,0)-Date.now())/36e5);
+ $('dkick').textContent=played==null?'Same questions for everyone, today only':`You made ${cash(played)} today`;$('dtitle').textContent=played==null?"Play today's show":'Play a matinee';$('dsub').textContent=played==null?(d.last===today-1&&d.n?`Keep your ${d.n}-day run going.`:'Start a daily run.'):`Next daily show in ${h} hour${h===1?'':'s'}.`;
+ const ids=Object.keys(ART).filter(k=>k!=='meme'||TR.length);posters($('posters'),ids);$('count').textContent=`${ids.length} games`;$('hotrow').hidden=!TR.length;$('hot').replaceChildren(...[...new Set(trends().filter(c=>c.until).sort((a,b)=>a.until<b.until?-1:1).map(c=>c.tag))].slice(0,5).map(t=>el('span','',t)));
+ $('sbest').textContent=cash(store.get('best',0));$('sdays').textContent=d.last>=today-1?d.n:0;$('swall').textContent=`${store.get('wall',[]).length} / ${pool().length}`;rankUI('rank','rnext','rbar');$('bsound').textContent=sound?'Sound on':'Sound off';
+ 
+ $('note').textContent=!ALL.length?'Loading films…':''}
+$('bhome').onclick=home;document.querySelectorAll('[data-home]').forEach(b=>b.onclick=home);
+$('bsound').onclick=()=>{sound=!sound;store.set('sound',sound);wake();home()};
+$('bwall').onclick=()=>{const w=new Set(store.get('wall',[]));$('wallgrid').replaceChildren(...pool().map(f=>el('li',w.has(f.id)?'got':'',w.has(f.id)?f.t:String(f.y))));show('wall')};
+
+
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if($('play').classList.contains('on')&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(run?.q?.opts[i])answer(i)}
+ });
+
+/* ---------- boot ---------- */
+home();
+fetch('films.json').then(r=>r.json()).then(j=>{ALL=j;if($('home').classList.contains('on'))home()}).catch(()=>{$('note').textContent='The film list did not load. Reload the page.'});
+fetch('trends.json').then(r=>r.json()).then(j=>{TR=j;if($('home').classList.contains('on'))home()}).catch(()=>{});
+
+
+</script>
+</body>
+</html>
